@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flames App - Discover Your Relationship</title>
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #ff6b6b, #ff8e53);
+            --secondary-gradient: linear-gradient(135deg, #f093fb, #f5576c);
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --text-primary: #333;
+            --text-secondary: #666;
+            --text-light: #fff;
+            --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff6b6b, #ff8e53, #f093fb, #f5576c);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: var(--text-primary);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Hearts Animation */
+        .heart {
+            position: fixed;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 20px;
+            animation: floatUp 8s linear;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Dark Mode Styles */
+        body.dark-mode {
+            --text-primary: #f0f0f0;
+            --text-secondary: #ccc;
+            --glass-bg: rgba(0, 0, 0, 0.3);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 500px;
+            padding: 2rem;
+            border-radius: 20px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+            z-index: 10;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--primary-gradient);
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--secondary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .input-wrapper {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+
+        input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border-radius: 50px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: var(--transition);
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #ff6b6b;
+            box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.2);
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 15px;
+            border-radius: 50px;
+            border: none;
+            background: var(--primary-gradient);
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .btn i {
+            margin-right: 8px;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .result-container {
+            display: none;
+            text-align: center;
+            margin-top: 2rem;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-container.show {
+            display: block;
+        }
+
+        .flames-letter {
+            font-size: 3rem;
+            font-weight: 700;
+            background: var(--secondary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            animation: bounceIn 0.8s;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .result-text {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .result-description {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .flames-animation {
+            display: flex;
+            justify-content: center;
+            margin: 1.5rem 0;
+            height: 60px;
+        }
+
+        .flame {
+            font-size: 2rem;
+            margin: 0 5px;
+            opacity: 0.3;
+            transition: var(--transition);
+        }
+
+        .flame.active {
+            opacity: 1;
+            transform: scale(1.2);
+            animation: flicker 0.5s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1.2) rotate(-5deg); }
+            100% { transform: scale(1.3) rotate(5deg); }
+        }
+
+        .flame.eliminated {
+            opacity: 0.2;
+            transform: scale(0.8);
+            text-decoration: line-through;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .heart-beat {
+            display: inline-block;
+            font-size: 3rem;
+            color: #ff6b6b;
+            animation: heartBeat 1s infinite;
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+        }
+
+        .toggle-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            margin-left: 10px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(255, 255, 255, 0.3);
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #ff6b6b;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(30px);
+        }
+
+        .share-container {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .share-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .share-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .music-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            z-index: 100;
+            transition: var(--transition);
+        }
+
+        .music-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .container {
+                width: 95%;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Flames App</h1>
+            <p class="subtitle">Discover your relationship destiny</p>
+        </header>
+
+        <main>
+            <form id="flamesForm">
+                <div class="input-wrapper">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="name1" placeholder="Enter first name" required>
+                </div>
+                
+                <div class="input-wrapper">
+                    <i class="fas fa-heart"></i>
+                    <input type="text" id="name2" placeholder="Enter second name" required>
+                </div>
+                
+                <button type="submit" class="btn" id="calculateBtn">
+                    <i class="fas fa-fire"></i> Calculate Flames
+                </button>
+            </form>
+
+            <div class="loading" id="loading">
+                <div class="heart-beat">❤️</div>
+                <p>Calculating your connection...</p>
+            </div>
+
+            <div class="flames-animation" id="flamesAnimation">
+                <div class="flame" data-letter="F">F</div>
+                <div class="flame" data-letter="L">L</div>
+                <div class="flame" data-letter="A">A</div>
+                <div class="flame" data-letter="M">M</div>
+                <div class="flame" data-letter="E">E</div>
+                <div class="flame" data-letter="S">S</div>
+            </div>
+
+            <div class="result-container" id="resultContainer">
+                <div class="flames-letter" id="resultLetter"></div>
+                <div class="result-text" id="resultText"></div>
+                <div class="result-description" id="resultDescription"></div>
+                
+                <div class="share-container">
+                    <div class="share-btn" id="whatsappShare" title="Share on WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <div class="share-btn" id="twitterShare" title="Share on Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </div>
+                    <div class="share-btn" id="copyResult" title="Copy Result">
+                        <i class="fas fa-copy"></i>
+                    </div>
+                </div>
+                
+                <button class="btn btn-secondary" id="resetBtn">
+                    <i class="fas fa-redo"></i> Try Again
+                </button>
+            </div>
+
+            <div class="controls">
+                <div class="toggle-container">
+                    <span>Dark Mode</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="darkModeToggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Made with <span style="color: #ff6b6b;">❤️</span> for love birds</p>
+        </footer>
+    </div>
+
+    <div class="music-toggle" id="musicToggle" title="Toggle Background Music">
+        <i class="fas fa-music"></i>
+    </div>
+
+    <script>
+        // DOM Elements
+        const flamesForm = document.getElementById('flamesForm');
+        const name1Input = document.getElementById('name1');
+        const name2Input = document.getElementById('name2');
+        const calculateBtn = document.getElementById('calculateBtn');
+        const loading = document.getElementById('loading');
+        const resultContainer = document.getElementById('resultContainer');
+        const resultLetter = document.getElementById('resultLetter');
+        const resultText = document.getElementById('resultText');
+        const resultDescription = document.getElementById('resultDescription');
+        const resetBtn = document.getElementById('resetBtn');
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const musicToggle = document.getElementById('musicToggle');
+        const flamesAnimation = document.getElementById('flamesAnimation');
+        const flameElements = document.querySelectorAll('.flame');
+        
+        // Share buttons
+        const whatsappShare = document.getElementById('whatsappShare');
+        const twitterShare = document.getElementById('twitterShare');
+        const copyResult = document.getElementById('copyResult');
+        
+        // Audio for background music (using a placeholder URL)
+        const bgMusic = new Audio('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3');
+        bgMusic.loop = true;
+        bgMusic.volume = 0.3;
+        let isMusicPlaying = false;
+        
+        // FLAMES results
+        const flamesResults = {
+            'F': { text: 'Friends', description: 'You have a strong bond of friendship that may last forever!' },
+            'L': { text: 'Lovers', description: 'Your hearts beat as one. True love is in the air!' },
+            'A': { text: 'Affection', description: 'You share a deep affection for each other.' },
+            'M': { text: 'Marriage', description: 'Destiny has planned a beautiful journey together!' },
+            'E': { text: 'Enemies', description: 'There might be some conflicts, but every relationship has ups and downs.' },
+            'S': { text: 'Siblings', description: 'You share a bond as close as siblings!' }
+        };
+        
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = Math.random() * 3 + 5 + 's';
+            heart.style.opacity = Math.random() * 0.5 + 0.3;
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+        
+        // Create hearts periodically
+        setInterval(createHeart, 3000);
+        
+        // Create a few hearts on load
+        for (let i = 0; i < 5; i++) {
+            setTimeout(createHeart, i * 1000);
+        }
+        
+        // Calculate FLAMES
+        function calculateFlames(name1, name2) {
+            // Convert to lowercase and remove spaces
+            name1 = name1.toLowerCase().replace(/\s/g, '');
+            name2 = name2.toLowerCase().replace(/\s/g, '');
+            
+            // Count common letters
+            let name1Chars = name1.split('');
+            let name2Chars = name2.split('');
+            
+            // Remove common letters
+            for (let i = 0; i < name1Chars.length; i++) {
+                for (let j = 0; j < name2Chars.length; j++) {
+                    if (name1Chars[i] === name2Chars[j]) {
+                        name1Chars.splice(i, 1);
+                        name2Chars.splice(j, 1);
+                        i--;
+                        break;
+                    }
+                }
+            }
+            
+            // Calculate remaining count
+            const remainingCount = name1Chars.length + name2Chars.length;
+            
+            // FLAMES elimination
+            let flames = ['F', 'L', 'A', 'M', 'E', 'S'];
+            let index = 0;
+            
+            while (flames.length > 1) {
+                index = (index + remainingCount - 1) % flames.length;
+                flames.splice(index, 1);
+            }
+            
+            return flames[0];
+        }
+        
+        // Animate FLAMES elimination
+        async function animateFlamesElimination(count) {
+            let flames = ['F', 'L', 'A', 'M', 'E', 'S'];
+            let index = 0;
+            
+            // Show all flames
+            flameElements.forEach(el => {
+                el.classList.add('active');
+                el.classList.remove('eliminated');
+            });
+            
+            // Animate elimination
+            while (flames.length > 1) {
+                await new Promise(resolve => setTimeout(resolve, 800));
+                
+                index = (index + count - 1) % flames.length;
+                const eliminatedLetter = flames[index];
+                
+                // Mark as eliminated in UI
+                const eliminatedElement = document.querySelector(`.flame[data-letter="${eliminatedLetter}"]`);
+                if (eliminatedElement) {
+                    eliminatedElement.classList.add('eliminated');
+                    eliminatedElement.classList.remove('active');
+                }
+                
+                flames.splice(index, 1);
+            }
+            
+            return flames[0];
+        }
+        
+        // Show result
+        function showResult(letter) {
+            const result = flamesResults[letter];
+            resultLetter.textContent = letter;
+            resultText.textContent = result.text;
+            resultDescription.textContent = result.description;
+            
+            loading.classList.remove('show');
+            resultContainer.classList.add('show');
+        }
+        
+        // Handle form submission
+        flamesForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const name1 = name1Input.value.trim();
+            const name2 = name2Input.value.trim();
+            
+            if (!name1 || !name2) return;
+            
+            // Hide previous results
+            resultContainer.classList.remove('show');
+            
+            // Show loading
+            loading.classList.add('show');
+            
+            // Calculate flames count
+            const name1Chars = name1.toLowerCase().replace(/\s/g, '').split('');
+            const name2Chars = name2.toLowerCase().replace(/\s/g, '').split('');
+            
+            // Remove common letters
+            let tempName1 = [...name1Chars];
+            let tempName2 = [...name2Chars];
+            
+            for (let i = 0; i < tempName1.length; i++) {
+                for (let j = 0; j < tempName2.length; j++) {
+                    if (tempName1[i] === tempName2[j]) {
+                        tempName1.splice(i, 1);
+                        tempName2.splice(j, 1);
+                        i--;
+                        break;
+                    }
+                }
+            }
+            
+            const count = tempName1.length + tempName2.length;
+            
+            // Animate elimination and get result
+            setTimeout(async () => {
+                const result = await animateFlamesElimination(count);
+                showResult(result);
+            }, 1500);
+        });
+        
+        // Reset form
+        resetBtn.addEventListener('click', () => {
+            flamesForm.reset();
+            resultContainer.classList.remove('show');
+            loading.classList.remove('show');
+            
+            // Reset flames animation
+            flameElements.forEach(el => {
+                el.classList.remove('active', 'eliminated');
+            });
+        });
+        
+        // Dark mode toggle
+        darkModeToggle.addEventListener('change', () => {
+            document.body.classList.toggle('dark-mode');
+        });
+        
+        // Music toggle
+        musicToggle.addEventListener('click', () => {
+            if (isMusicPlaying) {
+                bgMusic.pause();
+                musicToggle.innerHTML = '<i class="fas fa-music"></i>';
+            } else {
+                bgMusic.play().catch(e => console.log("Audio play failed:", e));
+                musicToggle.innerHTML = '<i class="fas fa-pause"></i>';
+            }
+            isMusicPlaying = !isMusicPlaying;
+        });
+        
+        // Share functionality
+        function getShareText() {
+            const name1 = name1Input.value.trim();
+            const name2 = name2Input.value.trim();
+            const result = resultText.textContent;
+            
+            return `I just calculated the relationship between ${name1} and ${name2} using Flames App! The result is: ${result}. Try it yourself!`;
+        }
+        
+        whatsappShare.addEventListener('click', () => {
+            const text = getShareText();
+            const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+            window.open(url, '_blank');
+        });
+        
+        twitterShare.addEventListener('click', () => {
+            const text = getShareText();
+            const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
+            window.open(url, '_blank');
+        });
+        
+        copyResult.addEventListener('click', () => {
+            const text = getShareText();
+            navigator.clipboard.writeText(text).then(() => {
+                // Show copied feedback
+                const originalHTML = copyResult.innerHTML;
+                copyResult.innerHTML = '<i class="fas fa-check"></i>';
+                setTimeout(() => {
+                    copyResult.innerHTML = originalHTML;
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>
